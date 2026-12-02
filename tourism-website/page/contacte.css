@@ -109,7 +109,6 @@ button:hover {
     background-color: #1a252f;
 }
 
-/* فقط إضافة التجاوب للجوال */
 @media (max-width: 1200px) {
     nav h2 {
         margin-left: 500px;

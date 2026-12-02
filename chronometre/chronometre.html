@@ -99,7 +99,6 @@
             color: white;
         }
 
-        /* تصميم للأجهزة الصغيرة جداً */
         @media (max-width: 360px) {
             .chrono-container {
                 padding: 20px;
@@ -124,8 +123,7 @@
                 min-height: 50px;
             }
         }
-        
-        /* تصميم للأجهزة المتوسطة والكبيرة */
+
         @media (min-width: 768px) {
             .chrono-container {
                 max-width: 450px;
@@ -154,8 +152,7 @@
                 padding: 18px 10px;
             }
         }
-        
-        /* تصميم للأجهزة الأفقية */
+
         @media (max-height: 500px) and (orientation: landscape) {
             body {
                 padding: 10px;
@@ -194,21 +191,18 @@
                 padding: 12px;
             }
         }
-        
-        /* تأثيرات إضافية للتفاعل */
+
         .start:hover, .stop:hover, .reset:hover {
             opacity: 0.9;
         }
-        
-        /* تحسينات للأجهزة التي تدعم hover */
+
         @media (hover: hover) {
             button:hover {
                 opacity: 0.9;
                 transform: translateY(-1px);
             }
         }
-        
-        /* لمسة نهائية للأنيميشن */
+ 
         @keyframes pulse {
             0% { transform: scale(1); }
             50% { transform: scale(1.02); }
@@ -263,8 +257,7 @@
             }
             updateDisplay();
         }, 1000);
-        
-        // تغيير لون المؤقت عندما يكون نشطاً
+
         document.getElementById("display").style.borderColor = "#28a745";
         document.getElementById("display").style.color = "#28a745";
     }
@@ -274,8 +267,7 @@
         
         clearInterval(timer);
         isRunning = false;
-        
-        // تغيير لون المؤشر عندما يكون متوقفاً
+ 
         document.getElementById("display").style.borderColor = "#dc3545";
         document.getElementById("display").style.color = "#dc3545";
     }
@@ -286,8 +278,7 @@
         minutes = 0;
         hours = 0;
         updateDisplay();
-        
-        // إعادة الألوان الأصلية
+
         document.getElementById("display").style.borderColor = "#e9ecef";
         document.getElementById("display").style.color = "#222";
     }

@@ -64,7 +64,6 @@ footer
     border: 2px rgb(176, 168, 128) solid;
 }
 
-/* فقط إضافة التجاوب للجوال */
 @media (max-width: 1200px) {
     nav h2 {
         margin-left: 500px;

@@ -136,14 +136,12 @@
             background: linear-gradient(135deg, #5a6268, #7a868f);
         }
 
-        /* تأثيرات hover للأجهزة التي تدعمها */
         @media (hover: hover) {
             button:hover {
                 opacity: 0.9;
             }
         }
 
-        /* تصميم للأجهزة الصغيرة جداً */
         @media (max-width: 360px) {
             .calculator {
                 padding: 20px;
@@ -169,7 +167,6 @@
             }
         }
 
-        /* تصميم للأجهزة الكبيرة */
         @media (min-width: 768px) {
             .calculator {
                 max-width: 450px;
@@ -196,7 +193,6 @@
             }
         }
 
-        /* تصميم للوضع الأفقي */
         @media (max-height: 500px) and (orientation: landscape) {
             body {
                 padding: 10px;
@@ -226,7 +222,6 @@
             }
         }
 
-        /* تأثيرات خاصة للشاشة */
         .display::after {
             content: '';
             position: absolute;
@@ -244,7 +239,6 @@
             border-radius: 13px;
         }
 
-        /* أنيميشن عند الضغط */
         @keyframes buttonPress {
             0% { transform: scale(1); }
             50% { transform: scale(0.95); }
@@ -255,7 +249,6 @@
             animation: buttonPress 0.15s ease;
         }
 
-        /* تحسينات للظلام */
         @media (prefers-color-scheme: dark) {
             .calculator {
                 background: #121212;
@@ -269,17 +262,14 @@
             }
         }
 
-        /* لمنع التكبير بالدبل تاب */
         html {
             touch-action: manipulation;
         }
 
-        /* تحسينات للقراءة */
         .display {
             text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
         }
 
-        /* تحسينات للأزرار الطويلة */
         .equal, .clear, .delete {
             font-size: 20px;
         }
@@ -324,8 +314,6 @@
 
     function updateDisplay() {
         display.textContent = currentExpression;
-        
-        // تحريك النص للتمرير إذا كان طويلاً
         display.scrollLeft = display.scrollWidth;
     }
 
@@ -333,12 +321,10 @@
         if (currentExpression === "0" || currentExpression === "Erreur") {
             currentExpression = value;
         } else {
-            // منع وضع مشغلين متتاليين
             const lastChar = currentExpression.slice(-1);
             const operators = ['+', '-', '*', '/', '.'];
             
             if (operators.includes(lastChar) && operators.includes(value)) {
-                // استبدال المشغل الأخير
                 currentExpression = currentExpression.slice(0, -1) + value;
             } else {
                 currentExpression += value;
@@ -364,15 +350,13 @@
 
     function percentage() {
         try {
-            // حساب النسبة المئوية للرقم الحالي
             const result = eval(currentExpression) / 100;
             currentExpression = result.toString();
             updateDisplay();
         } catch {
             currentExpression = "Erreur";
             updateDisplay();
-            
-            // إعادة التعيين بعد ثانيتين
+
             setTimeout(() => {
                 currentExpression = "0";
                 updateDisplay();
@@ -382,16 +366,13 @@
 
     function calculate() {
         try {
-            // استبدال × و ÷ بـ * و /
             let expression = currentExpression
                 .replace(/×/g, '*')
                 .replace(/÷/g, '/');
-            
-            // التأكد من أن التعبير الرياضي صحيح
+
             if (/^[0-9+\-*/().% ]+$/.test(expression)) {
                 const result = eval(expression);
-                
-                // التحقق مما إذا كانت النتيجة محدودة
+
                 if (!isFinite(result)) {
                     throw new Error("Résultat infini");
                 }
@@ -404,7 +385,7 @@
         } catch (error) {
             currentExpression = "Erreur";
             
-            // إعادة التعيين بعد ثانيتين
+
             setTimeout(() => {
                 currentExpression = "0";
                 updateDisplay();
@@ -413,11 +394,9 @@
         updateDisplay();
     }
 
-    // دعم لوحة المفاتيح
     document.addEventListener('keydown', (event) => {
         const key = event.key;
-        
-        // منع السلوك الافتراضي للأرقام والمشغلات
+  
         if (/[0-9+\-*/.=%]/.test(key)) {
             event.preventDefault();
         }
@@ -445,24 +424,21 @@
         }
     });
 
-    // تحسينات اللمس
     let touchStartTime = 0;
-    
     document.querySelectorAll('button').forEach(button => {
         button.addEventListener('touchstart', (e) => {
             touchStartTime = Date.now();
-            e.preventDefault(); // منع السلوك الافتراضي
+            e.preventDefault(); 
         }, { passive: false });
         
         button.addEventListener('touchend', (e) => {
             const touchDuration = Date.now() - touchStartTime;
-            // منع النقر السريع المتكرر
+
             if (touchDuration < 100) return;
             e.preventDefault();
         }, { passive: false });
     });
 
-    // تهيئة العرض
     updateDisplay();
 </script>
 

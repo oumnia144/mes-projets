@@ -110,7 +110,6 @@ nav h2
     text-shadow: 0 8px 10px #00090a74;
 }
 
-/* فقط إضافة التجاوب للجوال */
 @media (max-width: 1200px) {
     nav h2 {
         margin-left: 500px;
